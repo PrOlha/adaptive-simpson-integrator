@@ -11,9 +11,9 @@ static double simpsonIntegral(double a, double b, double eps, double (*func)(dou
 
     double h = (b - a) / n;
     double sum_1 = 0.0;
-    double sum_2 = 0.0; //сума парних і
+    double sum_2 = 0.0;
 
-    for (int i = 1; i < n; i++) { //обчислює суму значень функції у внутрішніх точках розбиття
+    for (int i = 1; i < n; i++) {
         const double xi = a + i * h;
         if (i % 2 != 0) {
             sum_1 += func(xi);
@@ -27,7 +27,7 @@ static double simpsonIntegral(double a, double b, double eps, double (*func)(dou
     double error = eps + 1.0;
 
     while (error > eps) {
-        n *= 2; // подвоєння кількісті розбиттів
+        n *= 2;
 
         double h_2n = (b - a) / n;
         double sum_1_2n = 0.0;
@@ -44,7 +44,7 @@ static double simpsonIntegral(double a, double b, double eps, double (*func)(dou
 
         S_2n = (h_2n / 3.0) * (func(a) + func(b) + 4.0 * sum_1_2n + 2.0 * sum_2_2n);
 
-        error = abs(S_2n - S_n) / 15.0; // оцінка похибки за правилом Рунге
+        error = abs(S_2n - S_n) / 15.0;
 
         S_n = S_2n;
     }
@@ -56,13 +56,13 @@ static double simpsonIntegral(double a, double b, double eps, double (*func)(dou
 }
 
 int main() {
-    double a, b; // Межі інтегрування
+    double a, b;
     cout << "Enter lower limit of integration:" << endl;
     cin >> a;
     cout << "Enter upper limit of integration:" << endl;
     cin >> b;
 
-    double eps; // Бажана допустима похибка
+    double eps;
     cout << "Enter desired permissible error (from 0.001 to 0.00001 are recommended):" << endl;
     cin >> eps;
 
@@ -80,7 +80,7 @@ int main() {
         return 0;
     }
 
-    double result = simpsonIntegral(a, b, eps, f); // Передаємо функцію f як аргумент
+    double result = simpsonIntegral(a, b, eps, f);
 
     cout << "\nResult: " << result << endl;
 
